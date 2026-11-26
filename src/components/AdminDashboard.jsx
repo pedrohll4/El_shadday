@@ -413,6 +413,8 @@ export function AdminDashboard({
   const [pdvSuccessOrder, setPdvSuccessOrder] = useState(null);
   const [pdvValidationError, setPdvValidationError] = useState('');
   const [pdvSubTab, setPdvSubTab] = useState('novo'); // 'novo' | 'baixa'
+  // Pedido já lançado que está sendo editado no PDV (null = PDV criando pedido novo)
+  const [pdvEditingOrder, setPdvEditingOrder] = useState(null);
   const [pdvTicketOpen, setPdvTicketOpen] = useState(false); // comanda aberta em tela cheia no celular
   const [pdvExtrasOpen, setPdvExtrasOpen] = useState(''); // 'obs' | 'desc' | 'serv'
   useEffect(() => { if (pdvSuccessOrder) setPdvTicketOpen(false); }, [pdvSuccessOrder]);
@@ -3624,9 +3626,194 @@ export function AdminDashboard({
     setPdvCart(prev => prev.filter(i => i.id !== id));
   };
 
+  const resetPdvForm = () => {
+    setPdvCart([]);
+    setPdvDiscount('');
+    setPdvServiceName('');
+    setPdvServiceFee('');
+    setPdvCustomerName('');
+    setPdvCustomerPhone('');
+    setPdvAddress('');
+    setPdvNumber('');
+    setPdvReference('');
+    setPdvCashChange('');
+    setPdvOrderNotes('');
+    setPdvValidationError('');
+    setActiveAutoCompletedCustomer(null);
+    setIsCustomerSuggestionsOpen(false);
+  };
+
+  const detectPdvPaymentMethod = (text) => {
+    const t = String(text || '').toLowerCase();
+    if (t.includes('dinheiro')) return 'dinheiro';
+    if (t.includes('débito') || t.includes('debito')) return 'debito';
+    if (t.includes('crédito') || t.includes('credito') || t.includes('cartão') || t.includes('cartao')) return 'credito';
+    return 'pix';
+  };
+
+  // Abre um pedido já lançado dentro do PDV: a comanda vem carregada com os itens e os
+  // dados do cliente. O operador adiciona/remove o que quiser pelo cardápio e, ao salvar,
+  // as mudanças vão para o MESMO pedido (mesmo número), sem criar outro.
+  const handleStartEditOrderInPDV = (order) => {
+    if (!order) return;
+    if (!pdvEditingOrder && pdvCart.length > 0) {
+      if (!window.confirm('Há itens no PDV que ainda não foram enviados. Deseja descartá-los para editar este pedido?')) return;
+    }
+    const isDelivery = order.deliveryType === 'delivery';
+    const addr = order.deliveryAddress || {};
+    const seen = new Set();
+    const items = (order.items || []).map((it, idx) => {
+      let id = it.id || `item-${idx}`;
+      if (seen.has(id)) id = `${id}-${idx}`;
+      seen.add(id);
+      return { ...it, id, price: Number(it.price) || 0, quantity: Number(it.quantity) || 1 };
+    });
+
+    setPdvCart(items);
+    setPdvCustomerName(order.customerName || '');
+    setPdvCustomerPhone(order.customerPhone || '');
+    setPdvDeliveryType(isDelivery ? 'delivery' : 'balcao');
+    if (isDelivery) {
+      const districtName = order.district || addr.district || '';
+      const found = districtsList.find(d => (d.name || '').toLowerCase() === districtName.toLowerCase());
+      const fee = Number(order.deliveryFee);
+      setPdvDistrict({
+        ...(found || { id: '__pedido_original__', name: districtName || 'Bairro do pedido', isAvailable: true }),
+        price: Number.isFinite(fee) && fee >= 0 ? fee : (Number(found?.price) || 0)
+      });
+      setPdvAddress(order.address || addr.street || addr.address || '');
+      setPdvNumber(order.number || addr.number || '');
+      setPdvReference(order.reference || addr.reference || '');
+    } else {
+      setPdvAddress('');
+      setPdvNumber('');
+      setPdvReference('');
+    }
+    const pm = detectPdvPaymentMethod(order.paymentMethod);
+    setPdvPaymentMethod(pm);
+    const changeMatch = String(order.paymentMethod || '').match(/R\$\s*([\d.,]+)/);
+    setPdvCashChange(pm === 'dinheiro' && changeMatch ? changeMatch[1] : '');
+    setPdvIsPaid(order.paymentStatus === 'PAGO_APROVADO');
+    const disc = Number(order.discountAmount || order.discount) || 0;
+    const serv = Number(order.serviceAmount || order.serviceFee) || 0;
+    setPdvDiscount(disc > 0 ? disc.toFixed(2).replace('.', ',') : '');
+    setPdvServiceFee(serv > 0 ? serv.toFixed(2).replace('.', ',') : '');
+    setPdvServiceName(order.serviceDescription || '');
+    setPdvOrderNotes(order.orderNotes !== undefined ? (order.orderNotes || '') : (order.notes || ''));
+    setPdvValidationError('');
+    setActiveAutoCompletedCustomer(null);
+    setIsCustomerSuggestionsOpen(false);
+    setPdvSuccessOrder(null);
+    setPdvEditingOrder(order);
+    setKanbanDetailOrderId(null);
+    setEditItemsModalOrder(null);
+    setPdvSubTab('novo');
+    setPdvTicketOpen(false);
+    setActiveAdminTab('pdv');
+    try { window.scrollTo({ top: 0 }); } catch (e) {}
+  };
+
+  const handleCancelEditOrderInPDV = () => {
+    const orderId = pdvEditingOrder?.orderId;
+    setPdvEditingOrder(null);
+    resetPdvForm();
+    setPdvTicketOpen(false);
+    setActiveAdminTab('kds');
+    if (orderId) setKanbanDetailOrderId(orderId);
+  };
+
+  const handleSaveEditedOrderFromPDV = () => {
+    const original = pdvEditingOrder;
+    if (!original) return;
+    setPdvValidationError('');
+    if (pdvCart.length === 0) {
+      setPdvValidationError('O pedido precisa ter pelo menos 1 item. Para tirar tudo, cancele o pedido.');
+      return;
+    }
+    if (!pdvCustomerName.trim()) {
+      setPdvValidationError('Por favor, informe o nome do cliente!');
+      return;
+    }
+    if (pdvDeliveryType === 'delivery' && !pdvAddress.trim()) {
+      setPdvValidationError('Informe o endereço de entrega do cliente!');
+      return;
+    }
+
+    const originalIds = new Set((original.items || []).map(it => it.id));
+    const items = pdvCart.map(it => (originalIds.has(it.id) ? it : { ...it, addedByStaff: true }));
+
+    let paymentMethodText;
+    const originalPm = detectPdvPaymentMethod(original.paymentMethod);
+    if (pdvPaymentMethod === 'dinheiro') {
+      paymentMethodText = `Dinheiro ${pdvCashChange ? `(Troco p/ R$ ${pdvCashChange})` : '(Sem troco)'}`;
+    } else if (pdvPaymentMethod === originalPm && original.paymentMethod) {
+      paymentMethodText = original.paymentMethod;
+    } else if (pdvPaymentMethod === 'debito') {
+      paymentMethodText = 'Cartão de Débito (Balcão / Maquininha)';
+    } else if (pdvPaymentMethod === 'credito') {
+      paymentMethodText = 'Cartão de Crédito (Balcão / Maquininha)';
+    } else {
+      paymentMethodText = 'PIX';
+    }
+
+    const pickupAddress = 'Av. Canaã, 4065 - Setor 04 (esquina, ao lado da Rumotos), Ariquemes - RO';
+    const isDelivery = pdvDeliveryType === 'delivery';
+    const updates = {
+      customerName: pdvCustomerName.trim(),
+      customerPhone: pdvCustomerPhone.trim(),
+      deliveryType: pdvDeliveryType,
+      deliveryAddress: {
+        ...(original.deliveryAddress || {}),
+        street: isDelivery ? pdvAddress.trim() : pickupAddress,
+        address: isDelivery ? pdvAddress.trim() : pickupAddress,
+        number: isDelivery ? pdvNumber.trim() : '',
+        district: isDelivery ? pdvDistrict.name : 'Balcão',
+        reference: isDelivery ? pdvReference.trim() : '',
+        isPickup: !isDelivery
+      },
+      district: isDelivery ? pdvDistrict.name : 'Balcão (Setor 04)',
+      address: isDelivery ? pdvAddress.trim() : pickupAddress,
+      number: isDelivery ? pdvNumber.trim() : '',
+      reference: isDelivery ? pdvReference.trim() : '',
+      items,
+      subtotal: Number(pdvCartSubtotal.toFixed(2)),
+      deliveryFee: Number(pdvDeliveryFee.toFixed(2)),
+      serviceFee: pdvServiceAmount,
+      serviceAmount: pdvServiceAmount,
+      serviceDescription: pdvServiceName.trim(),
+      discount: pdvDiscountAmount,
+      discountAmount: pdvDiscountAmount,
+      total: Number(pdvCartTotal.toFixed(2)),
+      paymentMethod: paymentMethodText,
+      paymentStatus: pdvIsPaid ? 'PAGO_APROVADO' : 'PENDENTE',
+      orderNotes: pdvOrderNotes.trim(),
+      notes: (
+        pdvOrderNotes.trim() +
+        (pdvServiceAmount > 0 ? ` [Serviço: ${pdvServiceName.trim() || 'Serviço'} (+R$ ${pdvServiceAmount.toFixed(2).replace('.', ',')})]` : '') +
+        (pdvDiscountAmount > 0 ? ` [Desconto: R$ ${pdvDiscountAmount.toFixed(2).replace('.', ',')}]` : '')
+      ).trim(),
+      editedAt: new Date().toISOString(),
+      editedBy: currentUser?.name || 'Balcão / PDV'
+    };
+
+    const handler = onUpdateOrderDetails || onUpdatePaymentMethod;
+    if (handler) handler(original.orderId, updates);
+
+    setPdvEditingOrder(null);
+    resetPdvForm();
+    setPdvTicketOpen(false);
+    setActiveAdminTab('kds');
+    setHighlightedOrderId(original.orderId);
+    setKanbanDetailOrderId(original.orderId);
+  };
+
   const [isLaunchingPdv, setIsLaunchingPdv] = useState(false);
   const handleLaunchPDVOrder = async (directBaixa = false) => {
     if (isLaunchingPdv) return;
+    if (pdvEditingOrder) {
+      handleSaveEditedOrderFromPDV();
+      return;
+    }
     setPdvValidationError('');
 
     if (pdvCart.length === 0) {
@@ -4172,12 +4359,12 @@ export function AdminDashboard({
                               {!isCancelled && (
                                 <button
                                   type="button"
-                                  onClick={() => setEditItemsModalOrder(order)}
+                                  onClick={() => handleStartEditOrderInPDV(order)}
                                   className="px-2 py-0.5 rounded bg-brand-gold/15 hover:bg-brand-gold/25 border border-brand-gold/40 text-[10px] font-black text-brand-gold flex items-center gap-1 transition-all cursor-pointer flex-shrink-0"
-                                  title="Adicionar, remover ou alterar itens deste pedido"
+                                  title="Abre o pedido no PDV para adicionar, remover ou trocar itens pelo cardápio"
                                 >
                                   <Edit2 className="w-2.5 h-2.5" />
-                                  <span>Editar Itens</span>
+                                  <span>Editar / Adicionar itens</span>
                                 </button>
                               )}
                             </div>
@@ -4605,6 +4792,7 @@ export function AdminDashboard({
     !isKitchenRole && { id: 'pdv', label: 'Novo pedido (balcão)', shortLabel: 'Novo', icon: Plus, group: 'Operação', badge: pdvCart.length || null },
     { id: 'cash', label: 'Caixa do dia', icon: Lock, group: 'Operação', onClick: () => setIsCashClosingModalOpen(true) },
     !isKitchenRole && { id: 'menu', label: 'Cardápio', icon: Utensils, group: 'Loja', badge: scopedProductsList.length },
+    !isKitchenRole && { id: 'delivery-areas', label: 'Bairros e taxas de entrega', icon: Bike, group: 'Loja', badge: districtsList.length, onClick: () => { setSettingsSubTab('delivery-fees'); setActiveAdminTab('settings'); try { window.scrollTo({ top: 0 }); } catch (e) {} } },
     !isKitchenRole && { id: 'settings', label: 'Configurações', shortLabel: 'Ajustes', icon: Settings2, group: 'Loja' },
     !isKitchenRole && { id: 'qrcode', label: 'QR Code e link', icon: QrCode, group: 'Loja' },
     !isKitchenRole && { id: 'whatsapp', label: 'WhatsApp', icon: MessageSquare, group: 'Integrações' },
@@ -5252,8 +5440,32 @@ export function AdminDashboard({
         {activeAdminTab === 'pdv' && currentUser?.role !== ROLES.KITCHEN && (
           <div className="space-y-6 animate-fade-in">
             
+            {/* Modo edição: o PDV está mexendo num pedido que já foi lançado */}
+            {pdvEditingOrder && (
+              <div className="p-3.5 rounded-2xl bg-blue-500/15 border border-blue-400/40 flex flex-col sm:flex-row sm:items-center gap-3">
+                <div className="flex items-start gap-2.5 flex-1 min-w-0">
+                  <Edit2 className="w-5 h-5 text-blue-300 flex-shrink-0 mt-0.5" />
+                  <div className="min-w-0">
+                    <p className="text-sm font-black text-white">
+                      Editando o pedido #{formatOrderNumber(pdvEditingOrder)} • {pdvEditingOrder.customerName || 'Cliente'}
+                    </p>
+                    <p className="text-xs text-blue-200/90">
+                      Toque nos produtos para adicionar. Use + / − na comanda para mudar ou tirar. Depois clique em <strong>Salvar alterações</strong>.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCancelEditOrderInPDV}
+                  className="px-3 py-2 rounded-xl bg-dark-900 border border-white/15 text-slate-200 text-xs font-bold cursor-pointer self-start sm:self-auto whitespace-nowrap"
+                >
+                  Cancelar edição
+                </button>
+              </div>
+            )}
+
             {/* Abas do PDV (estilo Ola Click) */}
-            <div className="flex items-center gap-2 flex-wrap">
+            <div className={`flex items-center gap-2 flex-wrap ${pdvEditingOrder ? 'hidden' : ''}`}>
               <div className="flex items-center p-1 rounded-xl bg-dark-900 border border-white/5">
                 <button
                   type="button"
@@ -5429,7 +5641,7 @@ export function AdminDashboard({
                       <span className="min-w-[1.6rem] h-6 px-1.5 rounded-lg bg-dark-950 text-brand-gold text-xs font-black flex items-center justify-center">
                         {pdvCart.reduce((a, i) => a + i.quantity, 0)}
                       </span>
-                      Ver comanda
+                      {pdvEditingOrder ? `Ver pedido #${formatOrderNumber(pdvEditingOrder)}` : 'Ver comanda'}
                     </span>
                     <span className="font-black">R$ {pdvCartTotal.toFixed(2).replace('.', ',')}</span>
                   </button>
@@ -5444,7 +5656,9 @@ export function AdminDashboard({
                       <button type="button" onClick={() => setPdvTicketOpen(false)} className="lg:hidden w-9 h-9 rounded-full bg-dark-800 text-slate-200 flex items-center justify-center cursor-pointer" aria-label="Voltar ao catálogo">
                         <ArrowLeft className="w-5 h-5" />
                       </button>
-                      <h3 className="text-base font-bold text-white">Comanda</h3>
+                      <h3 className="text-base font-bold text-white">
+                        {pdvEditingOrder ? `Pedido #${formatOrderNumber(pdvEditingOrder)}` : 'Comanda'}
+                      </h3>
                     </div>
                     {(pdvCart.length > 0 || pdvCustomerName) && (
                       <button
@@ -5571,6 +5785,11 @@ export function AdminDashboard({
                             }}
                             className="w-full px-3 py-2.5 rounded-xl bg-dark-950 border border-white/10 text-sm text-white focus:outline-none focus:border-brand-gold"
                           >
+                            {pdvDistrict && !districtsList.some(d => d.id === pdvDistrict.id) && (
+                              <option value={pdvDistrict.id}>
+                                {pdvDistrict.name} — entrega R$ {(Number(pdvDistrict.price) || 0).toFixed(2).replace('.', ',')}
+                              </option>
+                            )}
                             {districtsList.map(d => (
                               <option key={d.id} value={d.id} disabled={d.isAvailable === false}>
                                 {d.name} {d.isAvailable === false ? '(pausado)' : `— entrega R$ ${(Number(d.price) || 0).toFixed(2).replace('.', ',')}`}
@@ -5772,6 +5991,26 @@ export function AdminDashboard({
                     {pdvValidationError && (
                       <p className="text-sm font-semibold text-red-300 flex items-center gap-1.5"><AlertCircle className="w-4 h-4" /> {pdvValidationError}</p>
                     )}
+                    {pdvEditingOrder ? (
+                    <div className="grid grid-cols-5 gap-2 pt-2">
+                      <button
+                        type="button"
+                        onClick={handleCancelEditOrderInPDV}
+                        className="col-span-2 h-12 rounded-xl border border-white/15 bg-dark-900 text-slate-200 text-[13px] font-bold leading-tight cursor-pointer"
+                      >
+                        Cancelar
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleSaveEditedOrderFromPDV}
+                        disabled={pdvCart.length === 0}
+                        className="col-span-3 h-12 rounded-xl bg-blue-500 text-white text-sm font-black flex items-center justify-center gap-2 disabled:opacity-40 cursor-pointer"
+                        title="Salva as mudanças no mesmo pedido (mesmo número)"
+                      >
+                        <Save className="w-4 h-4" /> Salvar alterações
+                      </button>
+                    </div>
+                    ) : (
                     <div className="grid grid-cols-5 gap-2 pt-2">
                       <button
                         type="button"
@@ -5792,6 +6031,7 @@ export function AdminDashboard({
                         <ChefHat className="w-4 h-4" /> {isLaunchingPdv ? 'Enviando...' : 'Enviar p/ cozinha'}
                       </button>
                     </div>
+                    )}
                   </div>
                 </aside>
               </div>
@@ -6285,7 +6525,7 @@ export function AdminDashboard({
                         Configurações da {currentBranch?.name || 'Filial'}
                       </h2>
                       <p className="text-xs text-slate-400">
-                        Ajuste taxas de cartão da maquininha, dados de contato e endereço da unidade, e promoções.
+                        Ajuste bairros e taxas de entrega, taxa da maquininha, dados e endereço da loja, e promoções.
                       </p>
                     </div>
                   </div>
