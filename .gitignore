@@ -38,3 +38,6 @@ generate_banner_*.py
 
 # Originais das fotos antes da compressao
 /backup_fotos_originais/
+
+# Saida da exportacao do Supabase (dados de clientes e sessao do WhatsApp)
+/migracao-hostgator/saida/
