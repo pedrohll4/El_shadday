@@ -41,3 +41,8 @@ generate_banner_*.py
 
 # Saida da exportacao do Supabase (dados de clientes e sessao do WhatsApp)
 /migracao-hostgator/saida/
+
+# Build e segredos da HostGator
+/dist-hostgator/
+/elshadday-config.php
+/motor-hostgator.json

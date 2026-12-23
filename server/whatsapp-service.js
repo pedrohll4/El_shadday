@@ -10,6 +10,7 @@ import makeWASocket, {
 import pino from 'pino';
 import QRCode from 'qrcode';
 import { createClient } from '@supabase/supabase-js';
+import { createHostgatorClient } from '../shared/hostgatorClient.js';
 
 // TRAVA ANTI-RENDER: o motor agora roda no PC da pizzaria. Se o serviço do Render
 // voltar sozinho (ex: virada do mês), ele sobe DESLIGADO para não disputar a sessão
@@ -34,7 +35,22 @@ if (!fs.existsSync(AUTH_DIR)) {
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL || 'https://yzeemqzxlgudynydvpof.supabase.co';
 const SUPABASE_KEY = process.env.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl6ZWVtcXp4bGd1ZHlueWR2cG9mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE1MjAwOTgsImV4cCI6MjEwNzA5NjA5OH0.aahKZCTuVyJ9lNS09EZPVhaucSRhTL6pDGwKITSUnwg';
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+// Depois da virada para a HostGator: crie o arquivo motor-hostgator.json na pasta do
+// projeto com { "apiUrl": "https://SEU-SITE/api/", "engineKey": "..." }.
+// Sem esse arquivo, o motor continua usando o Supabase como sempre.
+function readHostgatorConfig() {
+  const file = path.join(__dirname, '..', 'motor-hostgator.json');
+  if (!fs.existsSync(file)) return null;
+  const cfg = JSON.parse(fs.readFileSync(file, 'utf-8').replace(/^\uFEFF/, ''));
+  if (!cfg.apiUrl || !cfg.engineKey) throw new Error('motor-hostgator.json precisa de apiUrl e engineKey');
+  return cfg;
+}
+const hostgatorConfig = readHostgatorConfig();
+if (hostgatorConfig) console.log(`[WhatsApp Service] Usando a API da HostGator: ${hostgatorConfig.apiUrl}`);
+
+const supabase = hostgatorConfig
+  ? createHostgatorClient(hostgatorConfig)
+  : createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // Estado da Conexão
 const state = {

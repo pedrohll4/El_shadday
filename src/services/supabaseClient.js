@@ -1,4 +1,9 @@
 import { createClient } from '@supabase/supabase-js';
+import { createHostgatorClient } from '../../shared/hostgatorClient.js';
+
+// Build da HostGator (npm run build:hostgator): usa a API PHP + MySQL no lugar do
+// Supabase. O build normal (Vercel) continua no Supabase.
+export const isHostgator = import.meta.env.VITE_BACKEND === 'hostgator';
 
 const checkUrlParams = () => {
   if (typeof window !== 'undefined') {
@@ -42,14 +47,16 @@ const getEnvOrStored = (staticEnvVal, storageKey, fallbackVal = '') => {
 const supabaseUrl = getEnvOrStored(import.meta.env.VITE_SUPABASE_URL, 'el_shadday_supabase_url', DEFAULT_SUPABASE_URL);
 const supabaseAnonKey = getEnvOrStored(import.meta.env.VITE_SUPABASE_ANON_KEY, 'el_shadday_supabase_anon_key', DEFAULT_SUPABASE_ANON_KEY);
 
-export const isSupabaseConfigured = Boolean(
+export const isSupabaseConfigured = isHostgator || Boolean(
   supabaseUrl && 
   supabaseAnonKey && 
   supabaseUrl.startsWith('https://') &&
   !supabaseUrl.includes('placeholder')
 );
 
-export const supabase = isSupabaseConfigured 
+export const supabase = isHostgator
+  ? createHostgatorClient({ apiUrl: '/api/', uploadsUrl: '/uploads' })
+  : isSupabaseConfigured 
   ? createClient(supabaseUrl, supabaseAnonKey, {
       auth: {
         persistSession: true,
@@ -101,5 +108,5 @@ if (!isSupabaseConfigured) {
     'ℹ️ Supabase não configurado. O sistema está utilizando sincronização em tempo real global (Cloud Pub/Sub + SSE) e armazenamento local.'
   );
 } else {
-  console.info('🚀 Supabase conectado com sucesso! Realtime e Banco de Dados ativos.');
+  console.info(isHostgator ? '🚀 Conectado à API da HostGator.' : '🚀 Supabase conectado com sucesso! Realtime e Banco de Dados ativos.');
 }
