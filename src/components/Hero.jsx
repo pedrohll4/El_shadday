@@ -98,7 +98,7 @@ export function Hero({ onOpenBoxBuilder, onScrollToMenu }) {
               <div className="relative rounded-3xl overflow-hidden border border-brand-gold/30 bg-gradient-to-b from-dark-850 to-dark-900 shadow-2xl p-2.5 group">
                 <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-dark-950">
                   <img
-                    src="https://assets.olaclick.app/companies/products/images/800/4cfa4549-ad5f-4b4e-b539-468584a0eeba.png"
+                    src="/produtos/caixa-esfirras.webp"
                     alt="Caixa de Esfirras El Shadday"
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                   />
@@ -129,7 +129,7 @@ export function Hero({ onOpenBoxBuilder, onScrollToMenu }) {
               <div className="absolute -bottom-4 left-3 sm:-bottom-6 sm:-left-6 bg-dark-900/95 backdrop-blur-md border border-brand-gold/40 p-3 sm:p-3.5 rounded-2xl shadow-glow-gold flex items-center gap-2.5 sm:gap-3 max-w-[210px] sm:max-w-[240px] animate-bounce-subtle z-10">
                 <div className="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 bg-dark-950 border border-dark-800">
                   <img
-                    src="https://assets.olaclick.app/companies/products/images/800/80ee539a-0a44-44f7-abf5-5e02b4c2f34b.png"
+                    src="/flavors/romanesca.png"
                     alt="Pizza Família com borda"
                     className="w-full h-full object-cover"
                   />

@@ -35,7 +35,7 @@ export function ElShaddayLogo({
 
   // Official El Shadday Logo Crest (Image with SVG fallback)
   const [imgError, setImgError] = React.useState(false);
-  const officialLogoUrl = "https://assets.olaclick.app/companies/logos/67bb7c61-2505-4b36-a16c-6a4979bb3651.png";
+  const officialLogoUrl = "/logo.webp";
 
   const LionCrest = (
     <div className={`relative flex items-center justify-center flex-shrink-0 rounded-full overflow-hidden border-2 border-[#D8B85A] p-0.5 bg-[#15191F] shadow-glow-gold transition-transform duration-300 hover:scale-105 ${iconSizes[size] || iconSizes.md}`}>

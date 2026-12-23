@@ -41,7 +41,7 @@ export const BRANCHES = [
     deliveryTime: '45 - 75 min',
     openingHours: 'Terça a Domingo: 18:00 às 23:30',
     description: 'Pioneiros em caixas de esfirras artesanais e pizzas com borda de Catupiry grátis. Entregas em todos os bairros de Ariquemes!',
-    bannerImage: 'https://assets.olaclick.app/companies/backgrounds/dfd052f1-d436-49bb-a996-f2f05ce0d456.webp'
+    bannerImage: '/capa.webp'
   },
   {
     id: 'porto-velho',

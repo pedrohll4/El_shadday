@@ -67,7 +67,7 @@ export function createBranch(branchData) {
     deliveryTime: branchData.deliveryTime || '40 - 70 min',
     openingHours: branchData.openingHours || 'Terça a Domingo: 18:00 às 23:30',
     description: branchData.description || 'Pizzas artesanais, massas frescas e esfirras premium.',
-    bannerImage: branchData.bannerImage || 'https://assets.olaclick.app/companies/backgrounds/dfd052f1-d436-49bb-a996-f2f05ce0d456.webp',
+    bannerImage: branchData.bannerImage || '/capa.webp',
     createdAt: new Date().toISOString()
   };
 

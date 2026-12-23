@@ -25,6 +25,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { trocarFotosOlaclick } from './trocar_fotos_olaclick.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -139,6 +140,7 @@ function sqlString(s) {
 }
 
 function rewritePhotoUrls(text) {
+  if (typeof text === 'string') text = trocarFotosOlaclick(text);
   if (!NEW_PHOTO_URL || typeof text !== 'string') return text;
   const oldBase = `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}`;
   return text.split(oldBase).join(NEW_PHOTO_URL);

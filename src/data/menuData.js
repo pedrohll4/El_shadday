@@ -17,8 +17,8 @@ export const RESTAURANT_INFO = {
   pixType: "Telefone / Celular",
   pixName: "El Shadday Esfirraria",
   history: "Mais de 15 anos de tradição em Ariquemes! Pioneiros em caixas de esfirras artesanais, entregando sabor inesquecível e massas frescas todos os dias.",
-  logoUrl: "https://assets.olaclick.app/companies/logos/67bb7c61-2505-4b36-a16c-6a4979bb3651.png",
-  bannerUrl: "https://assets.olaclick.app/companies/backgrounds/dfd052f1-d436-49bb-a996-f2f05ce0d456.webp",
+  logoUrl: "/logo.webp",
+  bannerUrl: "/capa.webp",
   cardMachineSettings: {
     active: true,
     type: 'percentage', // 'percentage' | 'fixed' | 'split' | 'split_fixed'
@@ -125,7 +125,7 @@ export const PRODUCTS = [
     originalPrice: 70.00,
     badge: "Mais Vendido 🔥",
     bordaGratis: true,
-    image: "https://assets.olaclick.app/companies/products/images/800/28f65695-a7b3-411c-abc7-e3a01aed7031.jpeg",
+    image: "/produtos/caixa-esfirras.webp",
     details: "Pizza Família 8 fatias + 10 esfirras sortidas."
   },
   {
@@ -137,7 +137,7 @@ export const PRODUCTS = [
     originalPrice: 80.00,
     badge: "Economia Real ⭐",
     bordaGratis: true,
-    image: "https://assets.olaclick.app/companies/products/images/800/dadb6a0e-498b-4d67-8b61-dc4759f1a9fc.jpeg",
+    image: "/produtos/pizza.webp",
     details: "16 fatias deliciosas para reunir os amigos e família."
   },
   {
@@ -149,7 +149,7 @@ export const PRODUCTS = [
     originalPrice: 60.00,
     badge: "Clássico da Galera 🥤",
     bordaGratis: true,
-    image: "https://assets.olaclick.app/companies/products/images/800/ddf08b24-e1d6-4370-b57d-2e329f042910.png",
+    image: "/produtos/pizza.webp",
     details: "12 fatias generosas + Dydyo 2L."
   },
   {
@@ -164,7 +164,7 @@ export const PRODUCTS = [
     totalCount: 20,
     salgadasCount: 15,
     docesCount: 5,
-    image: "https://assets.olaclick.app/companies/products/images/800/c6f824f0-f546-40c2-a2ad-9963807729d4.png",
+    image: "/produtos/caixa-esfirras.webp",
     details: "20 esfirras sortidas + Dydyo 2L."
   },
   {
@@ -179,7 +179,7 @@ export const PRODUCTS = [
     totalCount: 30,
     salgadasCount: 25,
     docesCount: 5,
-    image: "https://assets.olaclick.app/companies/products/images/800/9e895022-6c27-4cef-8f9e-2a9dfc988a8b.png",
+    image: "/produtos/caixa-esfirras.webp",
     details: "30 esfirras sortidas + Dydyo 2L."
   },
   {
@@ -191,7 +191,7 @@ export const PRODUCTS = [
     originalPrice: 59.99,
     badge: "Especial Família 🌟",
     bordaGratis: true,
-    image: "https://assets.olaclick.app/companies/products/images/800/c89d7ac9-5a31-4384-8b87-9a08d78edf71.png",
+    image: "/produtos/pizza.webp",
     details: "Pizza FM salgada + Pizza P doce + Dydyo 2L."
   },
   {
@@ -203,7 +203,7 @@ export const PRODUCTS = [
     originalPrice: 69.99,
     badge: "Sal + Doce Completo 🍕",
     bordaGratis: true,
-    image: "https://assets.olaclick.app/companies/products/images/800/f5d4c6fd-7166-4a91-b351-f25250d69a76.png",
+    image: "/produtos/pizza.webp",
     details: "Pizza GG salgada + Pizza P doce + Dydyo 2L."
   },
   {
@@ -215,7 +215,7 @@ export const PRODUCTS = [
     originalPrice: 65.00,
     badge: "Sal + Doce 🍧",
     bordaGratis: true,
-    image: "https://assets.olaclick.app/companies/products/images/800/6d01a4bb-7da7-414b-8ae1-45fd1fbbc33e.jpeg",
+    image: "/produtos/pizza-e-barca.webp",
     details: "Pizza Família + Barca de Açaí completa."
   },
   {
@@ -227,7 +227,7 @@ export const PRODUCTS = [
     originalPrice: 80.00,
     badge: "Sucesso Absoluto 🏆",
     bordaGratis: true,
-    image: "https://assets.olaclick.app/companies/products/images/800/b8ac4f80-f52f-4cea-87ba-863ad904669f.jpeg",
+    image: "/produtos/pizza-e-barca.webp",
     details: "Pizza Gigante + Barca de Açaí com acompanhamentos."
   },
   {
@@ -239,7 +239,7 @@ export const PRODUCTS = [
     originalPrice: 115.00,
     badge: "Mega Festa 🎉",
     bordaGratis: true,
-    image: "https://assets.olaclick.app/companies/products/images/800/3d22b221-5cf2-48fb-874d-8537c5a8d176.png",
+    image: "/produtos/duas-pizzas.webp",
     details: "24 fatias + 10 esfirras. Serve 6 a 8 pessoas."
   },
   {
@@ -251,7 +251,7 @@ export const PRODUCTS = [
     originalPrice: 150.00,
     badge: "Super Combo 👑",
     bordaGratis: true,
-    image: "https://assets.olaclick.app/companies/products/images/800/48bff297-6ae2-4a76-b574-91f7a2f94710.jpeg",
+    image: "/produtos/tres-pizzas.webp",
     details: "36 fatias ideais para comemorações e aniversários."
   },
 
@@ -271,7 +271,7 @@ export const PRODUCTS = [
     salgadasCount: 15,
     docesCount: 5,
     details: "20 esfirras (15 salgadas + 5 doces ou 20 salgadas)",
-    image: "https://assets.olaclick.app/companies/products/images/800/4cfa4549-ad5f-4b4e-b539-468584a0eeba.png"
+    image: "/produtos/caixa-esfirras.webp"
   },
   {
     id: "caixa-30-esfirras",
@@ -286,7 +286,7 @@ export const PRODUCTS = [
     salgadasCount: 22,
     docesCount: 8,
     details: "30 esfirras (22 salgadas + 8 doces ou 30 salgadas)",
-    image: "https://assets.olaclick.app/companies/products/images/800/d22ae090-8054-428b-8ba3-6f147ad985c8.png"
+    image: "/produtos/caixa-esfirras.webp"
   },
   {
     id: "caixa-40-esfirras",
@@ -301,7 +301,7 @@ export const PRODUCTS = [
     salgadasCount: 33,
     docesCount: 7,
     details: "40 esfirras (33 salgadas + 7 doces ou 40 salgadas)",
-    image: "https://assets.olaclick.app/companies/products/images/800/365a2072-4954-4c6a-a734-69a6cef0130a.png"
+    image: "/produtos/caixa-esfirras.webp"
   },
   {
     id: "caixa-50-esfirras",
@@ -316,7 +316,7 @@ export const PRODUCTS = [
     salgadasCount: 40,
     docesCount: 10,
     details: "50 esfirras (40 salgadas + 10 doces ou 50 salgadas)",
-    image: "https://assets.olaclick.app/companies/products/images/800/ad6d93be-acae-46e7-b062-9e796f376b8f.png"
+    image: "/produtos/caixa-esfirras.webp"
   },
 
   // ==========================================
@@ -329,7 +329,7 @@ export const PRODUCTS = [
     description: "Esfirra de calabresa, molho artesanal, queijo, calabresa em fatias, cebola e orégano.",
     price: 3.00,
     badge: "Clássica",
-    image: "https://assets.olaclick.app/companies/products/images/800/b9859011-b627-4250-90de-a92a3a3d6177.jpeg"
+    image: "/flavors/calabresa.png"
   },
   {
     id: "esf-carne",
@@ -338,7 +338,7 @@ export const PRODUCTS = [
     description: "Esfirra de carne, molho artesanal, queijo, carne moída temperada e orégano.",
     price: 3.00,
     badge: "Sucesso",
-    image: "https://assets.olaclick.app/companies/products/images/800/34932ad4-8ab9-4f03-b2b8-94b83324232b.jpeg"
+    image: ""
   },
   {
     id: "esf-bacon",
@@ -347,7 +347,7 @@ export const PRODUCTS = [
     description: "Esfirra de bacon, bacon crocante, queijo derretido, molho artesanal e orégano.",
     price: 3.00,
     badge: "Crocante",
-    image: "https://assets.olaclick.app/companies/products/images/800/d4a84c53-79c6-47dd-a0ef-4bb7f8316a87.jpeg"
+    image: "/flavors/bacon-crocante.png"
   },
   {
     id: "esf-frango-milho",
@@ -356,7 +356,7 @@ export const PRODUCTS = [
     description: "Esfirra de frango com milho, molho artesanal, milho doce, frango desfiado suculento, queijo e orégano.",
     price: 3.00,
     badge: "Saboroso",
-    image: "https://assets.olaclick.app/companies/products/images/800/af8569cc-1a77-4fe1-a837-f134533522ec.jpeg"
+    image: "/flavors/frango-milho.png"
   },
   {
     id: "esf-queijo",
@@ -364,7 +364,7 @@ export const PRODUCTS = [
     name: "Queijo",
     description: "Esfirra de queijo muçarela puro derretido, molho artesanal e orégano.",
     price: 3.00,
-    image: "https://assets.olaclick.app/companies/products/images/800/7fb03255-1d3f-4380-ba54-30742703bb5d.jpeg"
+    image: "/flavors/mucarela.png"
   },
   {
     id: "esf-calabresa-picada",
@@ -372,7 +372,7 @@ export const PRODUCTS = [
     name: "Calabresa Picadinha",
     description: "Esfirra de calabresa picadinha, com molho artesanal, queijo, calabresa picadinha especial, ervilha e orégano.",
     price: 3.00,
-    image: "https://assets.olaclick.app/companies/products/images/800/90c1a95b-0544-4c87-bc28-457a7d50d999.jpeg"
+    image: "/flavors/calabresa-picadinha.png"
   },
   {
     id: "esf-queijo-cheddar",
@@ -381,7 +381,7 @@ export const PRODUCTS = [
     description: "Esfirra de queijo com cheddar cremoso, molho artesanal, queijo muçarela e orégano.",
     price: 3.00,
     badge: "Cremosa",
-    image: "https://assets.olaclick.app/companies/products/images/800/f94c32f0-ca2f-4e20-b276-d512eae188db.jpeg"
+    image: "/flavors/frango-cheddar.png"
   },
   {
     id: "esf-vegetariana",
@@ -390,7 +390,7 @@ export const PRODUCTS = [
     description: "Esfirra vegetariana, molho artesanal, milho verde, ervilha fresca, azeitona, queijo muçarela, cebola e orégano.",
     price: 3.00,
     badge: "Leve 🍃",
-    image: "https://assets.olaclick.app/companies/products/images/800/14995c2c-18e7-4330-9ce8-b0f6ef75d6ff.jpeg"
+    image: "/flavors/vegetariana.png"
   },
   {
     id: "esf-calabresa-catupiry",
@@ -399,7 +399,7 @@ export const PRODUCTS = [
     description: "Esfirra gourmet, com calabresa especial, legítimo Catupiry cremoso, molho artesanal, queijo e orégano.",
     price: 4.50,
     badge: "Gourmet ⭐",
-    image: "https://assets.olaclick.app/companies/products/images/800/9a4dc97a-a4ce-4279-82d4-7a51325d1648.jpeg"
+    image: "/flavors/calabresa-catupiry.png"
   },
   {
     id: "esf-milho",
@@ -407,7 +407,7 @@ export const PRODUCTS = [
     name: "Milho",
     description: "Esfirra de milho, milho verde doce, molho artesanal, queijo muçarela e orégano.",
     price: 3.00,
-    image: "https://assets.olaclick.app/companies/products/images/800/ef45a3ef-d4ee-4dc0-a243-c7770c8d909f.jpeg"
+    image: "/flavors/milho.png"
   },
   {
     id: "esf-ervilha",
@@ -415,7 +415,7 @@ export const PRODUCTS = [
     name: "Ervilha",
     description: "Esfirra de ervilha, molho artesanal, ervilhas frescas, queijo muçarela e orégano.",
     price: 3.00,
-    image: "https://assets.olaclick.app/companies/products/images/800/4142df92-6a5d-4c45-94e4-21d9342f562c.jpeg"
+    image: ""
   },
   {
     id: "esf-bacon-catupiry",
@@ -424,7 +424,7 @@ export const PRODUCTS = [
     description: "Esfirra gourmet, cubos de bacon crocantes, Catupiry cremoso, molho artesanal, queijo e orégano.",
     price: 4.50,
     badge: "Gourmet ⭐",
-    image: "https://assets.olaclick.app/companies/products/images/800/6a4086d3-7033-4a4f-bd92-d94c81b70126.jpeg"
+    image: ""
   },
   {
     id: "esf-brocolis",
@@ -432,7 +432,7 @@ export const PRODUCTS = [
     name: "Brócolis",
     description: "Esfirra de brócolis fresco refogado, molho artesanal, queijo muçarela e orégano.",
     price: 3.00,
-    image: "https://assets.olaclick.app/companies/products/images/800/b3bafa8d-03b8-4a62-ad91-7cee59503dc9.jpeg"
+    image: ""
   },
 
   // ==========================================
@@ -445,7 +445,7 @@ export const PRODUCTS = [
     description: "Esfirra de brigadeiro, chocolate ao leite cremoso, leve toque de queijo e granulado de puro chocolate.",
     price: 5.00,
     badge: "Favorito Doce 🍫",
-    image: "https://assets.olaclick.app/companies/products/images/800/d03d6a99-9d23-455c-b1da-7cb643d6a34b.jpeg"
+    image: "/flavors/brigadeiro-gourmet.png"
   },
   {
     id: "esf-amendoim",
@@ -453,7 +453,7 @@ export const PRODUCTS = [
     name: "Amendoim",
     description: "Esfirra de amendoim, doce de leite artesanal aveludado e amendoim torrado crocante.",
     price: 5.00,
-    image: "https://assets.olaclick.app/companies/products/images/800/5e7a1169-0566-4273-a361-a51db28e4193.jpeg"
+    image: ""
   },
   {
     id: "esf-banana-canela",
@@ -462,7 +462,7 @@ export const PRODUCTS = [
     description: "Esfirra de banana fresca, leite condensado cremoso, queijo muçarela e canela em pó perfumada.",
     price: 5.00,
     badge: "Tradicional 🍌",
-    image: "https://assets.olaclick.app/companies/products/images/800/06fd1e23-74ce-4a87-a31b-6867664e718b.jpeg"
+    image: "/flavors/banana-canela.png"
   },
   {
     id: "esf-pacoca",
@@ -470,7 +470,7 @@ export const PRODUCTS = [
     name: "Paçoca",
     description: "Esfirra de paçoca, doce de leite cremoso e farofa generosa de paçoca de amendoim.",
     price: 5.00,
-    image: "https://assets.olaclick.app/companies/products/images/800/a2499912-d1b7-457d-b65a-1105d69d214a.jpeg"
+    image: "/flavors/doce-leite-pacoca.png"
   },
   {
     id: "esf-mm",
@@ -479,7 +479,7 @@ export const PRODUCTS = [
     description: "Esfirra de M&M, chocolate ao leite cremoso e confeitos coloridos crocantes de M&M.",
     price: 5.00,
     badge: "Colorida 🌈",
-    image: "https://assets.olaclick.app/companies/products/images/800/06b09d11-16fd-4524-a73d-58472a052bb5.jpeg"
+    image: "/flavors/confete-mm.png"
   },
   {
     id: "esf-chocoball",
@@ -487,7 +487,7 @@ export const PRODUCTS = [
     name: "Chocoball",
     description: "Esfirra de chocoball crocante e delicioso chocolate ao leite cremoso.",
     price: 5.00,
-    image: "https://assets.olaclick.app/companies/products/images/800/1d321eed-85bd-448e-8b88-054935dcdb6d.jpeg"
+    image: ""
   },
   {
     id: "esf-beijinho",
@@ -495,7 +495,7 @@ export const PRODUCTS = [
     name: "Beijinho",
     description: "Esfirra de beijinho, coco ralado úmido, leve toque de queijo e leite condensado.",
     price: 5.00,
-    image: "https://assets.olaclick.app/companies/products/images/800/80ff3462-9731-40e5-b83e-cf167cfe4b81.jpeg"
+    image: ""
   },
   {
     id: "esf-chocolate-branco",
@@ -503,7 +503,7 @@ export const PRODUCTS = [
     name: "Chocolate Branco",
     description: "Esfirra de chocolate branco derretido puro, sabor amanteigado e aveludado irresistível.",
     price: 5.00,
-    image: "https://assets.olaclick.app/companies/products/images/800/2243d4f5-19ae-4e4a-905f-a73d5fd09840.jpeg"
+    image: "/flavors/chocolate-branco.png"
   },
   {
     id: "esf-banana-nevada",
@@ -512,7 +512,7 @@ export const PRODUCTS = [
     description: "Esfirra gourmet, fatias de banana, chocolate branco nobre derretido, queijo e canela.",
     price: 6.50,
     badge: "Gourmet ⭐",
-    image: "https://assets.olaclick.app/companies/products/images/800/5517e7e7-9d37-4653-a654-e15e54faeaf1.jpeg"
+    image: "/flavors/banana-nevada.png"
   },
   {
     id: "esf-prestigio",
@@ -521,7 +521,7 @@ export const PRODUCTS = [
     description: "Esfirra gourmet, chocolate ao leite cremoso, coco ralado selecionado e toque suave de queijo.",
     price: 6.50,
     badge: "Gourmet ⭐",
-    image: "https://assets.olaclick.app/companies/products/images/800/cb651694-adab-468b-8404-2be34d3c4b76.jpeg"
+    image: "/flavors/prestigio-gourmet.png"
   },
   {
     id: "esf-chocolate-morango",
@@ -530,7 +530,7 @@ export const PRODUCTS = [
     description: "Esfirra gourmet, generoso chocolate ao leite nobre com pedaços frescos e suculentos de morango.",
     price: 6.50,
     badge: "Mais Desejada 🍓",
-    image: "https://assets.olaclick.app/companies/products/images/800/aac6df81-fb06-4e5a-ac4b-31d0abd31534.jpeg"
+    image: "/flavors/chocolate-morango.png"
   },
   {
     id: "esf-romeu-julieta",
@@ -538,7 +538,7 @@ export const PRODUCTS = [
     name: "Romeu e Julieta",
     description: "Esfirra de goiabada cascão cremosa derretida perfeitamente combinada com queijo muçarela.",
     price: 5.00,
-    image: "https://assets.olaclick.app/companies/products/images/800/3d9bce96-b41f-4b69-92da-d8614427dfd4.jpeg"
+    image: "/flavors/romeu-julieta.png"
   },
 
   // ==========================================
@@ -555,7 +555,7 @@ export const PRODUCTS = [
     isPizzaCustomizer: true,
     tamanho: "Brotinho (4 fatias)",
     maxSabores: 2,
-    image: "https://assets.olaclick.app/companies/products/images/800/c89d7ac9-5a31-4384-8b87-9a08d78edf71.png"
+    image: "/produtos/pizza.webp"
   },
   {
     id: "pizza-p",
@@ -568,7 +568,7 @@ export const PRODUCTS = [
     isPizzaCustomizer: true,
     tamanho: "Pequena (4 fatias)",
     maxSabores: 2,
-    image: "https://assets.olaclick.app/companies/products/images/800/c89d7ac9-5a31-4384-8b87-9a08d78edf71.png"
+    image: "/produtos/pizza.webp"
   },
   {
     id: "pizza-m",
@@ -581,7 +581,7 @@ export const PRODUCTS = [
     isPizzaCustomizer: true,
     tamanho: "Média (6 fatias)",
     maxSabores: 2,
-    image: "https://assets.olaclick.app/companies/products/images/800/dadb6a0e-498b-4d67-8b61-dc4759f1a9fc.jpeg"
+    image: "/produtos/pizza.webp"
   },
   {
     id: "pizza-familia-salgada",
@@ -594,7 +594,7 @@ export const PRODUCTS = [
     isPizzaCustomizer: true,
     tamanho: "Família (8 fatias)",
     maxSabores: 2,
-    image: "https://assets.olaclick.app/companies/products/images/800/80ee539a-0a44-44f7-abf5-5e02b4c2f34b.png"
+    image: "/flavors/romanesca.png"
   },
   {
     id: "pizza-gigante-salgada",
@@ -607,7 +607,7 @@ export const PRODUCTS = [
     isPizzaCustomizer: true,
     tamanho: "Gigante (12 fatias)",
     maxSabores: 3,
-    image: "https://assets.olaclick.app/companies/products/images/800/1ecaf28b-a823-4aeb-8dff-a779c79204a9.png"
+    image: "/produtos/pizza.webp"
   },
 
   // ==========================================
@@ -717,7 +717,7 @@ export const PRODUCTS = [
     description: "Refrigerante regional sabor Cola 2 Litros bem gelado.",
     price: 10.00,
     badge: "Regional 🥤",
-    image: "https://assets.olaclick.app/companies/products/images/800/5c0b2454-6874-4f56-850c-2126b597191f.png"
+    image: ""
   },
   {
     id: "dydyo-laranja-2l",
@@ -726,7 +726,7 @@ export const PRODUCTS = [
     description: "Refrigerante regional sabor Laranja 2 Litros bem gelado.",
     price: 10.00,
     badge: "Regional 🥤",
-    image: "https://assets.olaclick.app/companies/products/images/800/7a8f04b2-2b44-4e12-bdc7-1c9173c97537.png"
+    image: ""
   },
   {
     id: "dydyo-guarana-2l",
@@ -735,7 +735,7 @@ export const PRODUCTS = [
     description: "Refrigerante regional sabor Guaraná da Amazônia 2 Litros geladíssimo.",
     price: 10.00,
     badge: "Regional 🥤",
-    image: "https://assets.olaclick.app/companies/products/images/800/a0597d6a-fee7-43a6-99be-e072f6beba77.png"
+    image: "/produtos/dydyo-guarana.webp"
   },
   {
     id: "coca-cola-2l",
@@ -743,7 +743,7 @@ export const PRODUCTS = [
     name: "Coca-Cola Original 2L",
     description: "Sabor original Coca-Cola 2 Litros, perfeito para acompanhar sua pizza ou esfirras.",
     price: 16.00,
-    image: "https://assets.olaclick.app/companies/products/images/800/5cf5a9e3-d887-4309-a531-94c6ba777299.png"
+    image: ""
   },
   {
     id: "fanta-laranja-2l",
@@ -751,7 +751,7 @@ export const PRODUCTS = [
     name: "Fanta Laranja 2L",
     description: "Fanta sabor laranja 2 Litros bem gelada.",
     price: 16.00,
-    image: "https://assets.olaclick.app/companies/products/images/800/492710b2-5b16-497c-a43c-40b4fb7d6a0c.png"
+    image: ""
   },
   {
     id: "fanta-uva-2l",
@@ -759,7 +759,7 @@ export const PRODUCTS = [
     name: "Fanta Uva 2L",
     description: "Fanta sabor uva 2 Litros bem gelada.",
     price: 16.00,
-    image: "https://assets.olaclick.app/companies/products/images/800/dbb4b323-f5a2-47e0-ba15-35fcc41e22c9.png"
+    image: ""
   },
   {
     id: "refrigerante-lata",
@@ -767,7 +767,7 @@ export const PRODUCTS = [
     name: "Refrigerante em Lata (Coca-Cola 350ml)",
     description: "Refrigerante Coca-Cola em lata 350ml gelada.",
     price: 6.00,
-    image: "https://assets.olaclick.app/companies/products/images/800/5cf5a9e3-d887-4309-a531-94c6ba777299.png"
+    image: ""
   },
   {
     id: "coca-cola-2-5l",
@@ -775,7 +775,7 @@ export const PRODUCTS = [
     name: "Coca-Cola 2,5L",
     description: "Coca-Cola tamanho família 2,5 Litros sabor original bem gelada.",
     price: 18.00,
-    image: "https://assets.olaclick.app/companies/products/images/800/5cf5a9e3-d887-4309-a531-94c6ba777299.png"
+    image: ""
   }
 ];
 
@@ -2027,7 +2027,7 @@ export const DYDYO_FLAVORS = [
     flavor: 'Guaraná',
     badge: 'Mais Pedido ⭐',
     description: 'Guaraná da Amazônia 2L geladíssimo',
-    image: 'https://assets.olaclick.app/companies/products/images/800/a0597d6a-fee7-43a6-99be-e072f6beba77.png'
+    image: '/produtos/dydyo-guarana.webp'
   },
   {
     id: 'cola',
@@ -2035,7 +2035,7 @@ export const DYDYO_FLAVORS = [
     flavor: 'Cola',
     badge: 'Regional 🥤',
     description: 'Refrigerante sabor Cola 2L bem gelado',
-    image: 'https://assets.olaclick.app/companies/products/images/800/5c0b2454-6874-4f56-850c-2126b597191f.png'
+    image: ''
   },
   {
     id: 'laranja',
@@ -2043,7 +2043,7 @@ export const DYDYO_FLAVORS = [
     flavor: 'Laranja',
     badge: 'Frutado 🍊',
     description: 'Refrigerante sabor Laranja 2L bem gelado',
-    image: 'https://assets.olaclick.app/companies/products/images/800/7a8f04b2-2b44-4e12-bdc7-1c9173c97537.png'
+    image: ''
   },
   {
     id: 'limao',
@@ -2051,7 +2051,7 @@ export const DYDYO_FLAVORS = [
     flavor: 'Limão',
     badge: 'Refrescante 🍋',
     description: 'Refrigerante sabor Limão 2L geladíssimo',
-    image: 'https://assets.olaclick.app/companies/products/images/800/a0597d6a-fee7-43a6-99be-e072f6beba77.png'
+    image: '/produtos/dydyo-guarana.webp'
   }
 ];
 
@@ -2064,7 +2064,7 @@ export const BEVERAGE_OPTIONS = [
     flavor: 'Dydyo Guaraná 2L',
     badge: 'Regional ⭐',
     isDydyo: true,
-    image: 'https://assets.olaclick.app/companies/products/images/800/a0597d6a-fee7-43a6-99be-e072f6beba77.png'
+    image: '/produtos/dydyo-guarana.webp'
   },
   {
     id: 'dydyo-cola-2l',
@@ -2073,7 +2073,7 @@ export const BEVERAGE_OPTIONS = [
     flavor: 'Dydyo Cola 2L',
     badge: 'Regional 🥤',
     isDydyo: true,
-    image: 'https://assets.olaclick.app/companies/products/images/800/5c0b2454-6874-4f56-850c-2126b597191f.png'
+    image: ''
   },
   {
     id: 'dydyo-laranja-2l',
@@ -2082,7 +2082,7 @@ export const BEVERAGE_OPTIONS = [
     flavor: 'Dydyo Laranja 2L',
     badge: 'Regional 🍊',
     isDydyo: true,
-    image: 'https://assets.olaclick.app/companies/products/images/800/7a8f04b2-2b44-4e12-bdc7-1c9173c97537.png'
+    image: ''
   },
   {
     id: 'dydyo-limao-2l',
@@ -2091,7 +2091,7 @@ export const BEVERAGE_OPTIONS = [
     flavor: 'Dydyo Limão 2L',
     badge: 'Regional 🍋',
     isDydyo: true,
-    image: 'https://assets.olaclick.app/companies/products/images/800/a0597d6a-fee7-43a6-99be-e072f6beba77.png'
+    image: '/produtos/dydyo-guarana.webp'
   },
   {
     id: 'coca-cola-2l',
@@ -2100,7 +2100,7 @@ export const BEVERAGE_OPTIONS = [
     flavor: 'Coca-Cola 2L',
     badge: 'Original ❤️',
     isDydyo: false,
-    image: 'https://assets.olaclick.app/companies/products/images/800/5cf5a9e3-d887-4309-a531-94c6ba777299.png'
+    image: ''
   },
   {
     id: 'coca-cola-lata',
@@ -2109,7 +2109,7 @@ export const BEVERAGE_OPTIONS = [
     flavor: 'Coca Lata 350ml',
     badge: 'Lata 🥤',
     isDydyo: false,
-    image: 'https://assets.olaclick.app/companies/products/images/800/5cf5a9e3-d887-4309-a531-94c6ba777299.png'
+    image: ''
   },
   {
     id: 'fanta-laranja-2l',
@@ -2118,7 +2118,7 @@ export const BEVERAGE_OPTIONS = [
     flavor: 'Fanta Laranja 2L',
     badge: 'Gelada 🍊',
     isDydyo: false,
-    image: 'https://assets.olaclick.app/companies/products/images/800/492710b2-5b16-497c-a43c-40b4fb7d6a0c.png'
+    image: ''
   },
   {
     id: 'fanta-uva-2l',
@@ -2127,7 +2127,7 @@ export const BEVERAGE_OPTIONS = [
     flavor: 'Fanta Uva 2L',
     badge: 'Gelada 🍇',
     isDydyo: false,
-    image: 'https://assets.olaclick.app/companies/products/images/800/dbb4b323-f5a2-47e0-ba15-35fcc41e22c9.png'
+    image: ''
   },
   {
     id: 'coca-cola-2-5l',
@@ -2136,7 +2136,7 @@ export const BEVERAGE_OPTIONS = [
     flavor: 'Coca-Cola 2,5L',
     badge: 'Família 💥',
     isDydyo: false,
-    image: 'https://assets.olaclick.app/companies/products/images/800/5cf5a9e3-d887-4309-a531-94c6ba777299.png'
+    image: ''
   }
 ];
 

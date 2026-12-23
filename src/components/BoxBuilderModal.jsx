@@ -18,7 +18,7 @@ export const BOX_CONFIGS = [
     docesCount: 5,
     price: 35.00,
     creditPrice: 40.00,
-    image: "https://assets.olaclick.app/companies/products/images/800/4cfa4549-ad5f-4b4e-b539-468584a0eeba.png"
+    image: "/produtos/caixa-esfirras.webp"
   },
   { 
     id: 'caixa-30-esfirras', 
@@ -31,7 +31,7 @@ export const BOX_CONFIGS = [
     docesCount: 8,
     price: 45.00,
     creditPrice: 50.00,
-    image: "https://assets.olaclick.app/companies/products/images/800/d22ae090-8054-428b-8ba3-6f147ad985c8.png"
+    image: "/produtos/caixa-esfirras.webp"
   },
   { 
     id: 'caixa-40-esfirras', 
@@ -44,7 +44,7 @@ export const BOX_CONFIGS = [
     docesCount: 7,
     price: 55.00,
     creditPrice: 60.00,
-    image: "https://assets.olaclick.app/companies/products/images/800/365a2072-4954-4c6a-a734-69a6cef0130a.png"
+    image: "/produtos/caixa-esfirras.webp"
   },
   { 
     id: 'caixa-50-esfirras', 
@@ -57,7 +57,7 @@ export const BOX_CONFIGS = [
     docesCount: 10,
     price: 70.00,
     creditPrice: 75.00,
-    image: "https://assets.olaclick.app/companies/products/images/800/ad6d93be-acae-46e7-b062-9e796f376b8f.png"
+    image: "/produtos/caixa-esfirras.webp"
   },
   { 
     id: 'combo-20esf-dydyo', 
@@ -70,7 +70,7 @@ export const BOX_CONFIGS = [
     docesCount: 5,
     price: 44.99,
     creditPrice: 44.99,
-    image: "https://assets.olaclick.app/companies/products/images/800/4cfa4549-ad5f-4b4e-b539-468584a0eeba.png"
+    image: "/produtos/caixa-esfirras.webp"
   },
   { 
     id: 'combo-30esf-dydyo', 
@@ -83,7 +83,7 @@ export const BOX_CONFIGS = [
     docesCount: 5,
     price: 55.00,
     creditPrice: 55.00,
-    image: "https://assets.olaclick.app/companies/products/images/800/d22ae090-8054-428b-8ba3-6f147ad985c8.png"
+    image: "/produtos/caixa-esfirras.webp"
   },
 ];
 
@@ -222,7 +222,7 @@ export function BoxBuilderModal({ isOpen, onClose, onAddBoxToCart, initialBox = 
 
   const name = initialBox?.name || knownConfig?.name || `Caixa com ${totalCount} Esfirras`;
   const isDydyoCombo = (name.toLowerCase().includes('dydyo') || (initialBox?.id || '').toLowerCase().includes('dydyo'));
-  const boxImage = initialBox?.image || knownConfig?.image || "https://assets.olaclick.app/companies/products/images/800/4cfa4549-ad5f-4b4e-b539-468584a0eeba.png";
+  const boxImage = initialBox?.image || knownConfig?.image || "/produtos/caixa-esfirras.webp";
 
   // Sem hook aqui: este trecho roda depois do "if (!isOpen) return null" (hooks após return causam React error #310)
   const selectedBeverage = isDydyoCombo
