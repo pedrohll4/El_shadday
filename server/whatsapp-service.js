@@ -189,6 +189,9 @@ function writeAuthFiles(authData) {
 }
 
 async function restoreAuthFromSupabase() {
+  // A sessão deste PC é sempre a mais nova. O backup só serve quando ela não existe
+  // (PC novo/formatado); restaurar por cima poderia desconectar o celular da loja.
+  if (fs.existsSync(path.join(AUTH_DIR, 'creds.json'))) return false;
   try {
     // 1. Novo local (linha separada, só creds.json)
     const { data: authRow } = await supabase.from('company_settings').select('card_machine_settings').eq('id', AUTH_ROW_ID).maybeSingle();

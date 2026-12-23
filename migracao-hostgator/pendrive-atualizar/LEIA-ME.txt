@@ -1,0 +1,22 @@
+﻿ATUALIZACAO DO WHATSAPP PARA A HOSTGATOR - EL SHADDAY
+=====================================================
+
+EM CASA (antes de ir)
+1) Dois cliques em "1-GERAR-CHAVE (em casa)".
+2) Cole a linha que ele copiou no lugar da LINHA 8 do arquivo
+   elshadday-config.php, na HostGator, e salve.
+3) Copie esta pasta inteira para o pendrive.
+
+NO PC DA PIZZARIA (so na hora da virada, com a loja fechada)
+1) Dois cliques em "2-ATUALIZAR (no PC da pizzaria)".
+   Ele confere tudo antes, faz copia de seguranca e reabre o motor.
+2) Na janela preta deve aparecer "CONECTADO COM SUCESSO".
+   Nao deve pedir QR Code. Se pedir, leia com o celular da loja
+   no painel -> WhatsApp.
+3) Faca um pedido de teste com o SEU telefone e veja se a mensagem chega.
+
+DEU PROBLEMA?
+"VOLTAR-AO-ANTIGO" faz o motor voltar a olhar o site antigo.
+
+NAO rode o motor em dois computadores ao mesmo tempo.
+NAO apague a pasta "data" (e a conexao do WhatsApp).
