@@ -553,6 +553,7 @@ export function StoreFront({
             <footer className="py-8 text-center text-xs text-slate-500 space-y-1">
               <p>{RESTAURANT_INFO.name}</p>
               <p>{activeBranch?.address || RESTAURANT_INFO.address}</p>
+              <p><a href="/creditos-fotos.html" className="text-[10px] text-slate-600 hover:text-slate-400 underline">Créditos das fotos</a></p>
               <button type="button" onClick={onOpenAdmin} className="mt-2 text-slate-600 hover:text-slate-400 cursor-pointer">Área da equipe</button>
             </footer>
           </main>

@@ -338,7 +338,7 @@ export const PRODUCTS = [
     description: "Esfirra de carne, molho artesanal, queijo, carne moída temperada e orégano.",
     price: 3.00,
     badge: "Sucesso",
-    image: ""
+    image: "/produtos/esfirra-carne.webp"
   },
   {
     id: "esf-bacon",
@@ -415,7 +415,7 @@ export const PRODUCTS = [
     name: "Ervilha",
     description: "Esfirra de ervilha, molho artesanal, ervilhas frescas, queijo muçarela e orégano.",
     price: 3.00,
-    image: ""
+    image: "/produtos/esfirra-ervilha.webp"
   },
   {
     id: "esf-bacon-catupiry",
@@ -424,7 +424,7 @@ export const PRODUCTS = [
     description: "Esfirra gourmet, cubos de bacon crocantes, Catupiry cremoso, molho artesanal, queijo e orégano.",
     price: 4.50,
     badge: "Gourmet ⭐",
-    image: ""
+    image: "/produtos/esfirra-bacon-catupiry.webp"
   },
   {
     id: "esf-brocolis",
@@ -453,7 +453,7 @@ export const PRODUCTS = [
     name: "Amendoim",
     description: "Esfirra de amendoim, doce de leite artesanal aveludado e amendoim torrado crocante.",
     price: 5.00,
-    image: ""
+    image: "/produtos/esfirra-amendoim.webp"
   },
   {
     id: "esf-banana-canela",
@@ -487,7 +487,7 @@ export const PRODUCTS = [
     name: "Chocoball",
     description: "Esfirra de chocoball crocante e delicioso chocolate ao leite cremoso.",
     price: 5.00,
-    image: ""
+    image: "/produtos/esfirra-chocoball.webp"
   },
   {
     id: "esf-beijinho",
@@ -495,7 +495,7 @@ export const PRODUCTS = [
     name: "Beijinho",
     description: "Esfirra de beijinho, coco ralado úmido, leve toque de queijo e leite condensado.",
     price: 5.00,
-    image: ""
+    image: "/produtos/esfirra-beijinho.webp"
   },
   {
     id: "esf-chocolate-branco",
@@ -743,7 +743,7 @@ export const PRODUCTS = [
     name: "Coca-Cola Original 2L",
     description: "Sabor original Coca-Cola 2 Litros, perfeito para acompanhar sua pizza ou esfirras.",
     price: 16.00,
-    image: ""
+    image: "/produtos/coca-cola-2l.webp"
   },
   {
     id: "fanta-laranja-2l",
@@ -751,7 +751,7 @@ export const PRODUCTS = [
     name: "Fanta Laranja 2L",
     description: "Fanta sabor laranja 2 Litros bem gelada.",
     price: 16.00,
-    image: ""
+    image: "/produtos/fanta-laranja-2l.webp"
   },
   {
     id: "fanta-uva-2l",
@@ -759,7 +759,7 @@ export const PRODUCTS = [
     name: "Fanta Uva 2L",
     description: "Fanta sabor uva 2 Litros bem gelada.",
     price: 16.00,
-    image: ""
+    image: "/produtos/fanta-uva-2l.webp"
   },
   {
     id: "refrigerante-lata",
@@ -767,7 +767,7 @@ export const PRODUCTS = [
     name: "Refrigerante em Lata (Coca-Cola 350ml)",
     description: "Refrigerante Coca-Cola em lata 350ml gelada.",
     price: 6.00,
-    image: ""
+    image: "/produtos/coca-cola-lata.webp"
   },
   {
     id: "coca-cola-2-5l",
@@ -775,7 +775,7 @@ export const PRODUCTS = [
     name: "Coca-Cola 2,5L",
     description: "Coca-Cola tamanho família 2,5 Litros sabor original bem gelada.",
     price: 18.00,
-    image: ""
+    image: "/produtos/coca-cola-2-5l.webp"
   }
 ];
 
@@ -2100,7 +2100,7 @@ export const BEVERAGE_OPTIONS = [
     flavor: 'Coca-Cola 2L',
     badge: 'Original ❤️',
     isDydyo: false,
-    image: ''
+    image: '/produtos/coca-cola-2l.webp'
   },
   {
     id: 'coca-cola-lata',
@@ -2109,7 +2109,7 @@ export const BEVERAGE_OPTIONS = [
     flavor: 'Coca Lata 350ml',
     badge: 'Lata 🥤',
     isDydyo: false,
-    image: ''
+    image: '/produtos/coca-cola-lata.webp'
   },
   {
     id: 'fanta-laranja-2l',
@@ -2118,7 +2118,7 @@ export const BEVERAGE_OPTIONS = [
     flavor: 'Fanta Laranja 2L',
     badge: 'Gelada 🍊',
     isDydyo: false,
-    image: ''
+    image: '/produtos/fanta-laranja-2l.webp'
   },
   {
     id: 'fanta-uva-2l',
@@ -2127,7 +2127,7 @@ export const BEVERAGE_OPTIONS = [
     flavor: 'Fanta Uva 2L',
     badge: 'Gelada 🍇',
     isDydyo: false,
-    image: ''
+    image: '/produtos/fanta-uva-2l.webp'
   },
   {
     id: 'coca-cola-2-5l',
@@ -2136,7 +2136,7 @@ export const BEVERAGE_OPTIONS = [
     flavor: 'Coca-Cola 2,5L',
     badge: 'Família 💥',
     isDydyo: false,
-    image: ''
+    image: '/produtos/coca-cola-2-5l.webp'
   }
 ];
 

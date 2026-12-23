@@ -1,7 +1,7 @@
 ﻿# Atualiza o motor do WhatsApp do El Shadday para usar a HostGator.
 param([ValidateSet('Chave','Atualizar','Voltar')][string]$Acao, [string]$Pasta = '')
 $ErrorActionPreference = 'Stop'
-$ApiUrl = 'https://elshadday.phll.com.br/api/'
+$ApiUrl = 'https://www.elshaddaydeliveryebuffet.com.br/api/'
 $aqui = $PSScriptRoot
 $cfgPendrive = Join-Path $aqui 'motor-hostgator.json'
 
